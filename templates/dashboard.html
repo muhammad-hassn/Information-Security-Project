@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SecureApp{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px;">
+    <h2>Secure Dashboard</h2>
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <p>Welcome, <strong>{{ user.username }}</strong>!</p>
+        <p>You have successfully logged in to the secure area.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div style="background: var(--bg); padding: 1rem; border-radius: 0.5rem;">
+            <h3>Security Status</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li>✅ Authenticated via Django Auth</li>
+                <li>✅ CSRF Protection Active</li>
+                <li>✅ Password Hashed (PBKDF2)</li>
+                <li>✅ Session Secure</li>
+            </ul>
+        </div>
+        <div style="background: var(--bg); padding: 1rem; border-radius: 0.5rem;">
+            <h3>Your Info</h3>
+            <p><strong>Last Login:</strong> {{ user.last_login }}</p>
+            <p><strong>Date Joined:</strong> {{ user.date_joined }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

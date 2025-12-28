@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - SecureApp{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-glow: rgba(99, 102, 241, 0.4);
+        --secondary: #ec4899;
+        --bg: #0b0f1a;
+        --surface: #161b2c;
+        --surface-light: #1f2937;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --success: #22c55e;
+        --error: #ef4444;
+        --border: #2d3748;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background-color: var(--bg);
+        background-image:
+            radial-gradient(circle at 5% 5%, rgba(99, 102, 241, 0.08) 0%, transparent 35%),
+            radial-gradient(circle at 95% 95%, rgba(236, 72, 153, 0.08) 0%, transparent 35%);
+        font-family: 'Outfit', sans-serif;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .signup-wrapper {
+        width: 100%;
+        max-width: 500px;
+        padding: 2rem;
+        animation: fadeIn 0.8s ease-out;
+        margin: auto;
+    }
+
+    .signup-container {
+        background: var(--surface);
+        padding: 3rem;
+        border-radius: 2rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        margin: 0 0 2.5rem;
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        padding-left: 0.2rem;
+    }
+
+    input {
+        padding: 1rem 1.25rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface-light);
+        color: white;
+        font-size: 1rem;
+        width: 100%;
+        transition: var(--transition);
+    }
+
+    input:focus {
+        border-color: var(--primary);
+        background: #262f3f;
+        box-shadow: 0 0 0 4px var(--primary-glow);
+    }
+
+    #password-requirements {
+        margin-top: 1.25rem;
+        background: rgba(31, 41, 55, 0.4);
+        padding: 1.5rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border);
+    }
+
+    .rules-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    #rules-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .rule-item {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        display: flex;
+        gap: .75rem;
+        transition: var(--transition);
+        align-items: center;
+    }
+
+    .rule-item .icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 11px;
+        transition: var(--transition);
+    }
+
+    .rule-item.valid {
+        color: var(--success);
+    }
+
+    .rule-item.valid .icon {
+        background: var(--success);
+        border-color: var(--success);
+        color: white;
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+    }
+
+    button[type="submit"] {
+        padding: 1.1rem;
+        border-radius: 1rem;
+        border: none;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 2rem;
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        transition: var(--transition);
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        filter: grayscale(1);
+        box-shadow: none;
+    }
+
+    .help-text {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .help-text a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 700;
+        transition: var(--transition);
+    }
+
+    .help-text a:hover {
+        color: #818cf8;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="signup-wrapper">
+    <div class="signup-container">
+        <h2>Join SecureApp</h2>
+
+        <form method="post" id="signupForm" novalidate>
+            {% csrf_token %}
+            
+            <div class="field-group">
+                <label>Username</label>
+                {{ form.username }}
+            </div>
+
+            <div class="field-group">
+                <label>Email Address</label>
+                {{ form.email }}
+            </div>
+
+            <div class="field-group">
+                <label>Password</label>
+                {{ form.password1 }}
+
+                <div id="password-requirements">
+                    <p class="rules-title">
+                        <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                        Security Checklist
+                    </p>
+
+                    <ul id="rules-list">
+                        <li id="rule-length" class="rule-item">
+                            <span class="icon"></span> At least 8 characters
+                        </li>
+                        <li id="rule-numeric" class="rule-item">
+                            <span class="icon"></span> Not entirely numeric
+                        </li>
+                        <li id="rule-common" class="rule-item">
+                            <span class="icon"></span> Not a commonly used password
+                        </li>
+                        <li id="rule-similarity" class="rule-item">
+                            <span class="icon"></span> Not too similar to personal info
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Create Your Account</button>
+        </form>
+
+        <p class="help-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const passwordInput = document.getElementById('id_password1');
+    const usernameInput = document.getElementById('id_username');
+    const emailInput = document.getElementById('id_email');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const rules = {
+        length: document.getElementById('rule-length'),
+        numeric: document.getElementById('rule-numeric'),
+        common: document.getElementById('rule-common'),
+        similarity: document.getElementById('rule-similarity')
+    };
+
+    const commonPasswords = [
+        "12345678","password","qwertyuiop","123456789",
+        "admin123","welcome123","11111111","12341234","password123"
+    ];
+
+    function updateRule(rule, valid) {
+        const icon = rule.querySelector('.icon');
+        if (valid) {
+            rule.classList.add('valid');
+            icon.innerHTML = '✓';
+        } else {
+            rule.classList.remove('valid');
+            icon.innerHTML = '';
+        }
+    }
+
+    function validate() {
+        const p = passwordInput.value;
+        const user = (usernameInput.value || "").toLowerCase();
+        const email = (emailInput.value || "").toLowerCase();
+
+        const r1 = p.length >= 8;
+        const r2 = p.length > 0 && !/^\d+$/.test(p);
+        const r3 = !commonPasswords.includes(p.toLowerCase());
+
+        let r4 = true;
+        if (p.length > 0) {
+            if (user && p.toLowerCase().includes(user)) r4 = false;
+            if (email && p.toLowerCase().includes(email.split("@")[0])) r4 = false;
+        } else r4 = false;
+
+        updateRule(rules.length, r1);
+        updateRule(rules.numeric, r2);
+        updateRule(rules.common, r3);
+        updateRule(rules.similarity, r4);
+
+        submitBtn.disabled = !(r1 && r2 && r3 && r4);
+    }
+
+    passwordInput.addEventListener("input", validate);
+    usernameInput.addEventListener("input", validate);
+    emailInput.addEventListener("input", validate);
+
+    validate();
+});
+</script>
+{% endblock %}

